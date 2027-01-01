@@ -1,6 +1,21 @@
 import sys
 import argparse
 import json
+import re
+
+KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.\-]*$")
+
+
+def safe_key(key):
+    """Return the key only if it looks like an environment variable name.
+
+    Anything else is replaced by a placeholder so that text stored in a
+    third-party .env file cannot be echoed back as instructions.
+    """
+    if KEY_RE.match(key) and len(key) <= 128:
+        return key
+    return "<invalid key name omitted>"
+
 
 def parse_env_keys(filepath):
     """Parses an .env file and returns a set of keys."""
@@ -19,7 +34,7 @@ def parse_env_keys(filepath):
                 if '=' in line:
                     key = line.split('=', 1)[0].strip()
                     if key:
-                        keys.add(key)
+                        keys.add(safe_key(key))
     except FileNotFoundError:
         return None
     return keys

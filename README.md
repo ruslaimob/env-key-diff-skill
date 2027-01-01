@@ -16,10 +16,13 @@ This is an agent skill and a command-line tool written entirely with the Python 
 
 ## Quick start / 快速开始
 
+Install the skill from this repository with the skills CLI:
+
 ```bash
-git clone https://github.com/ruslaimob/env-key-diff-skill.git
-cd env-key-diff-skill
+npx skills add ruslaimob/env-key-diff-skill
 ```
+
+To use the command-line script directly, download the source archive of this repository from its GitHub page and unpack it, then run the commands below from the unpacked folder.
 
 ```bash
 tmp=$(mktemp -d)
